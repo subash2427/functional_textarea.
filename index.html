@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Character Counter</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: purple;
+      color: white;
+      padding: 20px;
+    }
+
+    h2 {
+      font-size: 22px;
+    }
+
+    textarea {
+      width: 100%;
+      height: 150px;
+      padding: 10px;
+      font-size: 16px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+      resize: none;
+    }
+
+    .counter {
+      margin-top: 5px;
+      font-size: 14px;
+    }
+
+    .error {
+      color: red;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Type Your Message</h2>
+  <p>200 characters max</p>
+
+  <textarea id="message" maxlength="200" placeholder="Type your message..."></textarea>
+  
+  <p class="counter">
+    <span id="used">0</span>/200 characters<br>
+    Remaining Characters: <span id="remaining">200</span>
+  </p>
+
+  <p id="error" class="error"></p>
+
+  <script>
+    const textarea = document.getElementById("message");
+    const used = document.getElementById("used");
+    const remaining = document.getElementById("remaining");
+    const error = document.getElementById("error");
+
+    textarea.addEventListener("input", () => {
+      let length = textarea.value.length;
+      used.textContent = length;
+      remaining.textContent = 200 - length;
+
+      if (length >= 200) {
+        error.textContent = "⚠ You have reached the character limit!";
+      } else {
+        error.textContent = "";
+      }
+    });
+  </script>
+
+</body>
+</html>
